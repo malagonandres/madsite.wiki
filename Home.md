@@ -1,5 +1,7 @@
 # Angular website with SSR from firebase #
-ç[Service worker](service worker)
+
+[Service worker](service worker)
+
 ## Create the app ##
 
 Build a new app. (I prefer to setup with some flags)
