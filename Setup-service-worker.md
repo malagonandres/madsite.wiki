@@ -10,7 +10,8 @@ I recommend user this web [app-manifest](https://app-manifest.firebaseapp.com/) 
 
 In the ngsw-config.json we can add dataGroups
 
-`
+```
+
 "dataGroups": [
     {
       "name": "FirebaseAPI",
@@ -23,5 +24,6 @@ In the ngsw-config.json we can add dataGroups
       }
     }
   ]
-`
+
+```
 
