@@ -16,3 +16,38 @@ Get inside de folder that has been created
 cd <YOUR_PROJECT_NAME>
 
 ```
+
+Inside the src folder create a `sitemap.xml`
+
+
+Inside the src folder create a `robot.txt`
+
+```
+User-agent: * 
+Disallow:
+
+```
+
+Add in the index.html, in the header
+
+```
+<meta name="robots" content="index,follow"/>
+```
+
+Add in the index.html, in de body
+
+```
+    <script type="application/ld+json">
+      {
+        "@context": "http://schema.org",
+        "@type": "WebPage",
+        "name": "<PAGE_NAME>",
+        "description": "<PAGE_DESCRIPTION>",
+        "publisher": {
+          "@type": "ProfilePage",
+          "name": "<PAGE_NAME>"
+        }
+      }
+    </script>
+
+```
