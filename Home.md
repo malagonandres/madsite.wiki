@@ -1,26 +1,5 @@
 # Angular website with SSR from firebase #
 
-[Service worker](service worker)
-
-## Create the app ##
-
-Build a new app. (I prefer to setup with some flags)
-
-```
-#!bash
-
-ng new <YOUR_PROJECT_NAME> -s -S --routing --style=styl
-```
-
-Get inside de folder that has been created
-
-
-```
-#!bash
-cd <YOUR_PROJECT_NAME>
-
-```
-
 ## Add Universal SSR to the app ##
 We are going to follow the steps presented in [angularfire](https://github.com/angular/angularfire) with some updates
 
@@ -302,3 +281,4 @@ Once you've confirmed it's working go ahead and firebase deploy.
 firebase deploy
 
 ```
+***
