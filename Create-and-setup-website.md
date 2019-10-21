@@ -28,6 +28,19 @@ Disallow:
 
 ```
 
+Inset in angular.json
+
+```
+
+"assets": [
+              "src/favicon.ico",
+              "src/assets",
+              "src/robots.txt",
+              "src/sitemap.xml",
+            ],
+
+```
+
 Add in the index.html, in the header
 
 ```
