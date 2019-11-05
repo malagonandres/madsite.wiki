@@ -19,8 +19,18 @@ cd <YOUR_PROJECT_NAME>
 
 Inside the src folder create a `sitemap.xml`
 
+```
+#!bash
+touch src/sitemap.xml
+
+```
 
 Inside the src folder create a `robot.txt`
+```
+#!bash
+nano src/robot.txt
+
+```
 
 ```
 User-agent: * 
@@ -50,17 +60,17 @@ Add in the index.html, in the header
 Add in the index.html, in de body
 
 ```
-    <script type="application/ld+json">
-      {
-        "@context": "http://schema.org",
-        "@type": "WebPage",
-        "name": "<PAGE_NAME>",
-        "description": "<PAGE_DESCRIPTION>",
-        "publisher": {
-          "@type": "ProfilePage",
-          "name": "<PAGE_NAME>"
-        }
-      }
-    </script>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "WebPage",
+  "name": "<PAGE_NAME>",
+  "description": "<PAGE_DESCRIPTION>",
+  "publisher": {
+    "@type": "ProfilePage",
+    "name": "<PAGE_NAME>"
+  }
+}
+</script>
 
 ```
