@@ -133,5 +133,5 @@ Test your app locally by running npm run build && npm run serve:ssr.
 ```
 #!bash
 
-run build && npm run serve:ssr
+npm run build && npm run serve:ssr
 ```
