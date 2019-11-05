@@ -126,7 +126,7 @@ To test, spin up the emulator with firebase serve.
 
 ```
 #!bash
-run npm run build
+npm run build
 
 
 firebase serve
