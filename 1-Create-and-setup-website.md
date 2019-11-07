@@ -25,10 +25,10 @@ touch src/sitemap.xml
 
 ```
 
-Inside the src folder create a `robot.txt`
+Inside the src folder create a `robots.txt`
 ```
 #!bash
-nano src/robot.txt
+nano src/robots.txt
 
 ```
 
