@@ -8,7 +8,7 @@ ng add @angular/material
 ng g m material
 `
 
-`
+```
 import { NgModule } from '@angular/core';
 
 import { MatToolbarModule } from '@angular/material/toolbar';
@@ -22,6 +22,6 @@ const materialModules = [MatToolbarModule, MatButtonModule];
   exports: materialModules
 })
 export class MaterialModule {}
-`
+```
 
 Import the MaterialModule in appModule
