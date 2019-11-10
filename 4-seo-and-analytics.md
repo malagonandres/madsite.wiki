@@ -1,36 +1,20 @@
 # SEO and analytics
 
-add this code in the index.html inside the header
-
-```
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-  </script>
-```
+## SEO
 
 Create a service
 
 ```
-ng g s core/service/seo
+ng g s core/services/seo/seo
 ```
 
-
-Add this code
-
 ```
-
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { Router, NavigationEnd } from '@angular/router';
-import { filter, tap } from 'rxjs/operators';
+import { NavigationEnd } from '@angular/router';
 
 import { environment } from 'src/environments/environment';
 import { METADATA, METADATA_PAGES } from 'src/environments/metadata';
-
-declare var gtag;
 
 export interface ISeo {
   title: string;
@@ -44,36 +28,10 @@ export interface ISeo {
   providedIn: 'root'
 })
 export class SeoService {
-  constructor(
-    @Inject(PLATFORM_ID) private platformId: any,
-    private meta: Meta,
-    private title: Title,
-    private router: Router
-  ) {
-   this.initAnalytics();
-  }
+  constructor(private meta: Meta, private title: Title) {}
 
-  private initAnalytics(): void {
-     if (isPlatformBrowser(this.platformId)) {
-       const script = document.createElement('script');
-       script.async = true;
-       script.src =
-         'https://www.googletagmanager.com/gtag/js?id=' +
-         environment.googleAnalyticsId;
-       document.head.prepend(script);
-     }
-  }
-
-  public setSeoHeaders(): void {
-    const navEndEvents$ = this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd),
-      tap((event: NavigationEnd) => this.setGoogleAnalytics(event)),
-      tap((event: NavigationEnd) =>
-        this.generateTag(this.getSeoData(event.url))
-      )
-    );
-
-    navEndEvents$.subscribe();
+  public setSeoHeaders(event: NavigationEnd): void {
+    this.generateTag(this.getSeoData(event.url));
   }
 
   private generateTag(config?: ISeo): void {
@@ -119,8 +77,61 @@ export class SeoService {
     const data = METADATA_PAGES;
     return data.find(d => d.slug === url);
   }
+}
 
-  private setGoogleAnalytics(event: NavigationEnd): void {
+```
+
+## Analytics
+
+
+add this code in the index.html inside the header
+
+```
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+  </script>
+```
+
+Create a service
+
+```
+ng g s core/service/google-analytics/google-analytics
+```
+
+
+Add this code
+
+```
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { NavigationEnd } from '@angular/router';
+import { isPlatformBrowser } from '@angular/common';
+
+import { environment } from 'src/environments/environment';
+
+declare var gtag;
+
+@Injectable({
+  providedIn: 'root'
+})
+export class GoogleAnalyticsService {
+  constructor(@Inject(PLATFORM_ID) private platformId: any) {
+    this.initAnalytics();
+  }
+
+  private initAnalytics(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src =
+        'https://www.googletagmanager.com/gtag/js?id=' +
+        environment.googleAnalyticsId;
+      document.head.prepend(script);
+    }
+  }
+
+  public setGoogleAnalytics(event: NavigationEnd): void {
     if (isPlatformBrowser(this.platformId) && environment.googleAnalyticsId) {
       gtag('config', environment.googleAnalyticsId, {
         page_path: event.urlAfterRedirects
@@ -167,6 +178,25 @@ export const METADATA_PAGES = [
 
 ```
 
+## Connect SEO and Analytics into the app
+
+In the app.component.ts add
+
+```
+setRouterEvents(): void {
+    const navEndEvents$ = this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      tap((event: NavigationEnd) => this.seoService.setSeoHeaders(event)),
+      tap((event: NavigationEnd) =>
+        this.googleAnalyticsService.setGoogleAnalytics(event)
+      )
+    );
+
+    navEndEvents$.subscribe();
+  }
+```
+
+Called setRouterEvents into the constructor
 
 Finally add in develop
 
