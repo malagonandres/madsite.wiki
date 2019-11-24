@@ -97,7 +97,7 @@ add this code in the index.html inside the header
 Create a service
 
 ```
-ng g s core/service/google-analytics/google-analytics
+ng g s core/services/google-analytics/google-analytics
 ```
 
 
