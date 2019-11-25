@@ -68,58 +68,49 @@ export class AuthService {
 'ng g s firebase/services/firestore'
 
 ```
-import { Injectable } from "@angular/core";
-import { AngularFirestore } from "@angular/fire/firestore";
+import { Injectable } from '@angular/core';
+import { AngularFirestore } from '@angular/fire/firestore';
 
-import { Observable } from "rxjs";
-import { map } from "rxjs/operators";
+import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
-    providedIn: "root"
+	providedIn: 'root'
 })
 export class FirestoreService {
-    constructor(private db: AngularFirestore) {}
+	constructor(private db: AngularFirestore) {}
 
-    getCollection(collectionName: string): Observable<any[]> {
-        return this.db.collection(collectionName).valueChanges();
-    }
+	getCollection(collectionName: string): Observable<any[]> {
+		return this.db.collection(collectionName).valueChanges();
+	}
 
-    getSnapshotCollection(collectionName: string): Observable<any[]> {
-        return this.db
-            .collection(collectionName)
-            .snapshotChanges()
-            .pipe(
-                map(actions =>
-                    actions.map(a => {
-                        const data = a.payload.doc.data();
-                        const id = a.payload.doc.id;
-                        return { id, ...data };
-                    })
-                )
-            );
-    }
+	getSnapshotCollection(collectionName: string): Observable<any[]> {
+		return this.db.collection(collectionName).snapshotChanges().pipe(
+			map((actions) =>
+				actions.map((a) => {
+					const data = a.payload.doc.data();
+					const id = a.payload.doc.id;
+					return { id, ...data };
+				})
+			)
+		);
+	}
 
-    getDocument(collectionName: string, documentId: string): Observable<any> {
-        return this.db
-            .doc<any>(`${collectionName}/${documentId}`)
-            .valueChanges();
-    }
+	getDocument(collectionName: string, documentId: string): Observable<any> {
+		return this.db.doc<any>(`${collectionName}/${documentId}`).valueChanges();
+	}
 
-    addDocument(collectionName: string, document: {}): void {
-        this.db.collection<any>(`${collectionName}`).add(document);
-    }
+	addDocument(collectionName: string, document: {}): void {
+		this.db.collection<any>(`${collectionName}`).add(document);
+	}
 
-    updateDocument(
-        collectionName: string,
-        documentId: string,
-        document: {}
-    ): void {
-        this.db.doc<any>(`${collectionName}/${documentId}`).update(document);
-    }
+	updateDocument(collectionName: string, documentId: string, document: {}): void {
+		this.db.doc<any>(`${collectionName}/${documentId}`).update(document);
+	}
 
-    deleteDocument(collectionName: string, documentId: string): void {
-        this.db.doc<any>(`${collectionName}/${documentId}`).delete();
-    }
+	deleteDocument(collectionName: string, documentId: string): void {
+		this.db.doc<any>(`${collectionName}/${documentId}`).delete();
+	}
 }
 
 ```
