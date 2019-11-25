@@ -2,6 +2,10 @@
 
 `npm install firebase @angular/fire --save`
 
+inside de folder function
+
+`npm i firebase --save`
+
 create a new module
 
 `ng g m firebase`
