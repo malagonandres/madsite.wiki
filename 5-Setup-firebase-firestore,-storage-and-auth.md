@@ -37,28 +37,28 @@ export class FirebaseModule {}
 `ng g s firebase/services/auth`
 
 ```
-import { Injectable } from "@angular/core";
-import { AngularFireAuth } from "@angular/fire/auth";
-import { auth } from "firebase/app";
-import { Observable } from "rxjs";
+import { Injectable } from '@angular/core';
+import { AngularFireAuth } from '@angular/fire/auth';
+import { auth } from 'firebase/app';
+import { Observable } from 'rxjs';
 
 @Injectable({
-    providedIn: "root"
+	providedIn: 'root'
 })
 export class AuthService {
-    constructor(public afAuth: AngularFireAuth) {}
+	constructor(public afAuth: AngularFireAuth) {}
 
-    getUser(): Observable<any> {
-        return this.afAuth.user;
-    }
+	getUser(): Observable<any> {
+		return this.afAuth.user;
+	}
 
-    loginGoogle() {
-        this.afAuth.auth.signInWithPopup(new auth.GoogleAuthProvider());
-    }
+	loginGoogle() {
+		this.afAuth.auth.signInWithPopup(new auth.GoogleAuthProvider());
+	}
 
-    logout() {
-        this.afAuth.auth.signOut();
-    }
+	logout() {
+		this.afAuth.auth.signOut();
+	}
 }
 
 ```
