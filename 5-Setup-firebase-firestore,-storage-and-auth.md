@@ -17,21 +17,18 @@ import { AngularFireAuthModule } from '@angular/fire/auth';
 import { environment } from 'src/environments/environment';
 
 @NgModule({
-    imports: [
-        AngularFireModule.initializeApp(environment.firebaseConfig),
-        AngularFirestoreModule,
-        AngularFireAuthModule,
-        AngularFireStorageModule
-    ],
-    exports: [
-        AngularFireModule,
-        AngularFirestoreModule,
-        AngularFireAuthModule,
-        AngularFireStorageModule
-    ],
-    providers: [AngularFireAuthGuard]
+	imports: [
+		AngularFireModule.initializeApp(environment.firebaseConfig),
+		AngularFirestoreModule,
+		AngularFireAuthModule,
+		AngularFireStorageModule
+	],
+	exports: [ AngularFireModule, AngularFirestoreModule, AngularFireAuthModule, AngularFireStorageModule ],
+	providers: [ AngularFireAuthGuard ]
 })
 export class FirebaseModule {}
+
+
 
 ```
 
