@@ -161,32 +161,15 @@ export class StorageService {
 
 ## Firebase index
 
-`ng g s firebase/services/firebase`
+`touch firebase/services/index.ts`
 
 ```
-import { Injectable } from '@angular/core';
-
-import { FirestoreService } from './firestore.service';
 import { AuthService } from './auth.service';
+import { FirestoreService } from './firestore.service';
 import { StorageService } from './storage.service';
 
-@Injectable({
-    providedIn: 'root'
-})
-export class FirebaseService {
-    public firestore: FirestoreService;
-    public auth: AuthService;
-    public storage: StorageService;
-    constructor(
-        firestoreService: FirestoreService,
-        authService: AuthService,
-        storageService: StorageService
-    ) {
-        this.firestore = firestoreService;
-        this.auth = authService;
-        this.storage = storageService;
-    }
-}
-
+export * from './auth.service';
+export * from './firestore.service';
+export * from './storage.service';
 
 ```
