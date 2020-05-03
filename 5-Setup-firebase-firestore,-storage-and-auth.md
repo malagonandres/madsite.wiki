@@ -60,6 +60,10 @@ export class AuthService {
 		this.afAuth.auth.signInWithPopup(new auth.GoogleAuthProvider());
 	}
 
+	loginUserPassword(email: string, password: string): Promise<any> {
+		return this.afAuth.auth.signInWithEmailAndPassword(email, password);
+	}
+
 	logout() {
 		this.afAuth.auth.signOut();
 	}
