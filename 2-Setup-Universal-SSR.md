@@ -135,3 +135,70 @@ Test your app locally by running npm run build && npm run serve:ssr.
 
 npm run build && npm run serve:ssr
 ```
+
+***Example of final stable package.json
+
+```
+
+{
+  "name": "colfresh-ssr",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "test": "ng test",
+    "lint": "ng lint",
+    "e2e": "ng e2e",
+
+    "build": "ng build --prod && npm run build:ssr",
+    "build:ssr": "ng run colfresh-ssr:server && npm run webpack:ssr",
+    "webpack:ssr": "webpack --config webpack.server.config.js",
+    "serve:ssr": "node dist/colfresh-ssr-webpack/server.js"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "~8.2.9",
+    "@angular/common": "~8.2.9",
+    "@angular/compiler": "~8.2.9",
+    "@angular/core": "~8.2.9",
+    "@angular/forms": "~8.2.9",
+    "@angular/platform-browser": "~8.2.9",
+    "@angular/platform-browser-dynamic": "~8.2.9",
+    "@angular/platform-server": "~8.2.9",
+    "@angular/router": "~8.2.9",
+    "rxjs": "~6.4.0",
+    "tslib": "^1.10.0",
+    "zone.js": "~0.9.1"
+  },
+  "devDependencies": {
+    "@angular-devkit/build-angular": "^0.803.21",
+    "@angular/cli": "^8.3.21",
+    "@angular/compiler-cli": "~8.2.9",
+    "@angular/language-service": "~8.2.9",
+    "@nguniversal/express-engine": "^8.2.6",
+    "@nguniversal/module-map-ngfactory-loader": "^8.2.6",
+    "@types/jasmine": "~3.3.8",
+    "@types/jasminewd2": "~2.0.3",
+    "@types/node": "~8.9.4",
+    "codelyzer": "^5.2.1",
+    "express": "^4.17.1",
+    "jasmine-core": "~3.4.0",
+    "jasmine-spec-reporter": "~4.2.1",
+    "karma": "~4.1.0",
+    "karma-chrome-launcher": "~2.2.0",
+    "karma-coverage-istanbul-reporter": "~2.0.1",
+    "karma-jasmine": "~2.0.1",
+    "karma-jasmine-html-reporter": "^1.5.1",
+    "protractor": "~5.4.0",
+    "ts-loader": "^6.2.1",
+    "ts-node": "~7.0.0",
+    "tslint": "~5.15.0",
+    "typescript": "~3.5.3",
+    "webpack-cli": "^3.3.10",
+    "ws": "^7.2.1",
+    "xhr2": "^0.2.0"
+  }
+}
+
+
+```
