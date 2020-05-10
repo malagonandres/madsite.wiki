@@ -202,3 +202,21 @@ npm run build && npm run serve:ssr
 
 
 ```
+
+```
+ "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/colfresh-ssr",
+            ...
+         },
+  }.
+  ...
+ "server": {
+          "builder": "@angular-devkit/build-angular:server",
+          "options": {
+            "outputPath": "dist/colfresh-ssr-server",
+            ...
+          },
+}
+```
